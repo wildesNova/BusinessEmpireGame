@@ -1,6 +1,6 @@
 import {
   startLoop, incomePerSecond, buildingIncome, currentCity, buildingAt, isUnlocked,
-  buildCost, upgradeCost, demolishRefund, canDemolish, build, upgrade, demolish, MAX_LEVEL,
+  buildCost, upgradeCost, demolishRefund, canDemolish, build, upgrade, demolish, MAX_LEVEL, MAX_TICK_SECONDS,
 } from '../core/game.js';
 import { BUILDINGS } from '../data/buildings.js';
 import { CITIES } from '../data/cities.js';
@@ -16,9 +16,21 @@ const down = formatter('floor');
 const up = formatter('ceil');
 const round = formatter('halfExpand');
 
-function notice(text) {
+function notice(text, good = false) {
+  // An open error banner wins over good news.
+  if (good && !$('notice').hidden && !$('notice').classList.contains('good')) return;
   $('notice').textContent = text;
+  $('notice').classList.toggle('good', good);
   $('notice').hidden = false;
+}
+$('notice').addEventListener('click', () => { $('notice').hidden = true; });
+
+function welcomeBack({ seconds, earned }) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const away = h ? `${h} h ${m} min` : `${m} min`;
+  const capped = seconds >= MAX_TICK_SECONDS ? ' (8 h max)' : '';
+  notice(`Welcome back! Away ${away}${capped}, earned 💰 ${down.format(earned)}. Tap to close.`, true);
 }
 
 let loaded;
@@ -120,7 +132,10 @@ function showPanel() {
 }
 
 showPanel();
-startLoop(state, refresh);
+startLoop(state, (_, paid) => {
+  if (paid.seconds >= 60 && paid.earned > 0) welcomeBack(paid);
+  refresh();
+});
 setInterval(persist, 10_000);
 // Android may kill a hidden app without further notice.
 document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });

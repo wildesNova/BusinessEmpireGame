@@ -3,8 +3,8 @@ import { CITIES } from '../data/cities.js';
 
 export const SAVE_VERSION = 1;
 export const MAX_LEVEL = 5;
-// Longest stretch one tick may cover. Until offline earnings (Phase 3), time away earns nothing.
-export const MAX_TICK_SECONDS = 5;
+// Longest stretch one tick may cover: time away (app closed or in the background) earns up to 8 hours.
+export const MAX_TICK_SECONDS = 8 * 3600;
 
 // cities[].buildings[] = { type, x, y, level }
 export function newGame(now) {
@@ -29,19 +29,18 @@ export function incomePerSecond(state) {
 }
 
 // Advance the game to wall-clock time `now` (ms). A clock that went backwards earns nothing.
+// Returns { seconds, earned } for the stretch that was paid.
 export function tick(state, now) {
   const seconds = Math.min(Math.max((now - state.lastTick) / 1000, 0), MAX_TICK_SECONDS);
   const earned = incomePerSecond(state) * seconds;
   state.money += earned;
   state.lifetimeEarned += earned;
   state.lastTick = now;
+  return { seconds, earned };
 }
 
 export function startLoop(state, onTick, intervalMs = 250) {
-  const id = setInterval(() => {
-    tick(state, Date.now());
-    onTick(state);
-  }, intervalMs);
+  const id = setInterval(() => onTick(state, tick(state, Date.now())), intervalMs);
   return () => clearInterval(id);
 }
 

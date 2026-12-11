@@ -31,9 +31,12 @@ test('tick earns income for elapsed time', () => {
   assert.equal(state.lastTick, 2000);
 });
 
-test('tick caps long gaps and ignores a clock going backwards', () => {
+test('tick pays time away up to 8 hours and ignores a clock going backwards', () => {
   const state = gameWith({ type: 'newsstand', x: 0, y: 0, level: 1 });
-  tick(state, 3_600_000);
+  assert.equal(MAX_TICK_SECONDS, 8 * 3600);
+  const paid = tick(state, 24 * 3_600_000);
+  assert.equal(paid.seconds, MAX_TICK_SECONDS);
+  assert.ok(Math.abs(paid.earned - 0.3 * MAX_TICK_SECONDS) < 1e-9);
   assert.ok(Math.abs(state.lifetimeEarned - 0.3 * MAX_TICK_SECONDS) < 1e-9);
   tick(state, 0);
   assert.ok(Math.abs(state.lifetimeEarned - 0.3 * MAX_TICK_SECONDS) < 1e-9);

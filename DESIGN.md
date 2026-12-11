@@ -54,8 +54,7 @@ The numbers live in `src/data/buildings.js`. Change them there, not here.
 ## Time and offline play
 
 - The game advances on real clock time, not frame count, so a slow phone earns the same.
-- One tick covers at most 5 seconds. Until Phase 3, closing the app pauses earnings.
-- Phase 3 adds offline earnings for the time away, capped at 8 hours, so checking in a few times a day pays off.
+- One tick covers at most 8 hours, so time away (app closed or in the background) earns up to 8 hours, and checking in a few times a day pays off.
 
 ## Expected pacing
 

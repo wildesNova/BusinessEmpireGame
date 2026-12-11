@@ -12,12 +12,12 @@ test('no save gives a new game', () => {
   assert.deepEqual(load(memory(), 5), { state: newGame(5), broken: false });
 });
 
-test('a saved game comes back, without earnings for the time away', () => {
+test('a saved game comes back with its last tick, so time away gets paid', () => {
   const storage = memory();
   const state = newGame(0);
   build(state, 2, 3, 'lemonade');
   save(state, storage);
-  assert.deepEqual(load(storage, 9000), { state: { ...state, lastTick: 9000 }, broken: false });
+  assert.deepEqual(load(storage, 9000), { state, broken: false });
 });
 
 test('an unreadable or unknown save is copied aside', () => {

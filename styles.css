@@ -34,6 +34,7 @@ header {
 
 #money { font-size: 1.5rem; }
 #notice { margin: 0; padding: 8px 16px; background: #8a2f2f; }
+#notice.good { background: #2f6b3a; }
 
 #map {
   flex: 1;

@@ -28,8 +28,8 @@ export function load(storage, now) {
   if (raw === null) return { state: newGame(now), broken: false };
   try {
     const state = JSON.parse(raw);
-    // Time away earns nothing until Phase 3.
-    if (isValid(state)) return { state: { ...state, lastTick: now }, broken: false };
+    // lastTick is kept, so the first tick pays for the time away.
+    if (isValid(state)) return { state, broken: false };
   } catch { /* not JSON: handled below */ }
   storage.setItem(BROKEN_KEY, raw);
   return { state: newGame(now), broken: true };

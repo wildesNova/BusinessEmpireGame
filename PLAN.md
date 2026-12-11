@@ -88,7 +88,7 @@ Defaults apply unless you change them.
 
 ## Phase 3: Slow growth
 
-- [ ] [Opus] Offline earnings from the time away, with a cap
+- [x] [Opus] Offline earnings from the time away, with a cap
 - [ ] [Sonnet] Building upgrades and unlocks by company level
 - [ ] [Sonnet] Goals or milestones that give a next target
 - [ ] [Opus] Balancing: a script that simulates days of play and shows when each unlock happens
