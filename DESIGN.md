@@ -16,7 +16,7 @@ All buildings take one tile. Income is per second at level 1.
 
 | # | Building | Emoji | Cost | Income/s | Payback | Unlocks at lifetime earnings |
 |---|---|---|---:|---:|---:|---:|
-| 1 | Lemonade Stand | 🍋 | 10 | 0.04 | 4 min | start |
+| 1 | Lemonade Stand | 🍋 | 10 | 0.2 | 50 s | start |
 | 2 | Newsstand | 📰 | 150 | 0.3 | 8 min | 1.5K |
 | 3 | Food Truck | 🚚 | 2.5K | 2.5 | 17 min | 25K |
 | 4 | Café | ☕ | 40K | 20 | 33 min | 400K |
@@ -63,8 +63,8 @@ From `node` simulation of a greedy player who earns all the time (no offline cap
 
 | Milestone | Earning time |
 |---|---|
-| Newsstand | 40 min |
-| Café | 3 h |
+| Newsstand | 9 min |
+| Café | 1 h |
 | Boutique | 12 h |
 | Restaurant | 1 day |
 | Office | 2 days |

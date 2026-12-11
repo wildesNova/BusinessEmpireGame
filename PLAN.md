@@ -82,7 +82,7 @@ Defaults apply unless you change them.
 - [x] [Sonnet] HUD: money, income per second, build menu
 - [x] [Sonnet] Save and load with a version number, autosave, save when the app is hidden
 - [x] [Sonnet] Tests for economy and save/load
-- [ ] [Opus] Review Phase 2
+- [x] [Opus] Review Phase 2
 
 **Done when:** you can build, earn, close the app, reopen and continue. Play it for a few days.
 

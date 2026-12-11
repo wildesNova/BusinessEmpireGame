@@ -1,6 +1,6 @@
 // Balancing notes: DESIGN.md. cost and income are for level 1; income is per second.
 export const BUILDINGS = {
-  lemonade:   { name: 'Lemonade Stand', emoji: '🍋', cost: 10,    income: 0.04,  unlockAt: 0 },
+  lemonade:   { name: 'Lemonade Stand', emoji: '🍋', cost: 10,    income: 0.2,   unlockAt: 0 },
   newsstand:  { name: 'Newsstand',      emoji: '📰', cost: 150,   income: 0.3,   unlockAt: 1.5e3 },
   foodtruck:  { name: 'Food Truck',     emoji: '🚚', cost: 2.5e3, income: 2.5,   unlockAt: 2.5e4 },
   cafe:       { name: 'Café',           emoji: '☕', cost: 4e4,   income: 20,    unlockAt: 4e5 },

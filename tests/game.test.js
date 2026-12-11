@@ -20,7 +20,7 @@ test('new game starts with one known city and money for a stand', () => {
 test('income doubles per level and sums over all cities', () => {
   const state = gameWith({ type: 'lemonade', x: 0, y: 0, level: 1 }, { type: 'lemonade', x: 1, y: 0, level: 3 });
   state.cities.push({ id: 'hill', buildings: [{ type: 'newsstand', x: 0, y: 0, level: 1 }] });
-  assert.ok(Math.abs(incomePerSecond(state) - (0.04 + 0.16 + 0.3)) < 1e-9);
+  assert.ok(Math.abs(incomePerSecond(state) - (0.2 + 0.8 + 0.3)) < 1e-9);
 });
 
 test('tick earns income for elapsed time', () => {
