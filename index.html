@@ -11,9 +11,15 @@
 </head>
 <body>
   <main>
-    <h1>🍋 Business Game</h1>
-    <p>Your empire opens soon.</p>
+    <header>
+      <strong id="money"></strong>
+      <span id="income"></span>
+    </header>
+    <p id="notice" role="alert" hidden></p>
+    <canvas id="map" aria-label="City map"></canvas>
+    <section id="panel"></section>
   </main>
+  <script type="module" src="src/ui/main.js"></script>
   <script type="module">
     const sw = navigator.serviceWorker;
     if (sw) {

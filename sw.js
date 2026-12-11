@@ -1,9 +1,10 @@
 // Bump VERSION on every release, or phones keep the old files.
-const VERSION = 2;
+const VERSION = 3;
 const PREFIX = 'business-game-';
 const CACHE = PREFIX + VERSION;
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png',
-  'src/core/game.js', 'src/data/buildings.js', 'src/data/cities.js'];
+  'src/core/game.js', 'src/data/buildings.js', 'src/data/cities.js',
+  'src/storage/save.js', 'src/render/camera.js', 'src/render/map.js', 'src/ui/main.js'];
 
 self.addEventListener('install', (event) => {
   // 'reload' skips the HTTP cache (GitHub Pages caches for 10 minutes).

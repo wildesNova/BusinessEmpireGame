@@ -20,7 +20,53 @@ body {
 
 main {
   height: 100%;
-  display: grid;
-  place-content: center;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
 }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+#money { font-size: 1.5rem; }
+#notice { margin: 0; padding: 8px 16px; background: #8a2f2f; }
+
+#map {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Fixed height, so selecting a tile never resizes the map. */
+#panel {
+  flex: 0 0 35%;
+  overflow-y: auto;
+  touch-action: pan-y;
+  padding: 8px 12px;
+  background: #26384b;
+}
+
+#panel h2 { margin: 4px 0 8px; font-size: 1.1rem; }
+
+#panel button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  text-align: left;
+  background: #3b5775;
+  color: #fff;
+}
+
+#panel button:disabled { opacity: 0.45; }

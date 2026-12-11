@@ -77,11 +77,11 @@ Defaults apply unless you change them.
 
 - [x] [Opus] Design document `DESIGN.md`: core loop, first 10 buildings, costs, income, progression to a second city
 - [x] [Opus] Game state and tick loop in `src/core/`. State holds a **list of cities** from the start
-- [ ] [Sonnet] Tile map with pan, pinch zoom and tap to select
-- [ ] [Sonnet] Build, upgrade, demolish
-- [ ] [Sonnet] HUD: money, income per second, build menu
-- [ ] [Sonnet] Save and load with a version number, autosave, save when the app is hidden
-- [ ] [Sonnet] Tests for economy and save/load
+- [x] [Sonnet] Tile map with pan, pinch zoom and tap to select
+- [x] [Sonnet] Build, upgrade, demolish
+- [x] [Sonnet] HUD: money, income per second, build menu
+- [x] [Sonnet] Save and load with a version number, autosave, save when the app is hidden
+- [x] [Sonnet] Tests for economy and save/load
 - [ ] [Opus] Review Phase 2
 
 **Done when:** you can build, earn, close the app, reopen and continue. Play it for a few days.

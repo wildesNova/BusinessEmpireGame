@@ -1,6 +1,8 @@
 import { BUILDINGS } from '../data/buildings.js';
+import { CITIES } from '../data/cities.js';
 
 export const SAVE_VERSION = 1;
+export const MAX_LEVEL = 5;
 // Longest stretch one tick may cover. Until offline earnings (Phase 3), time away earns nothing.
 export const MAX_TICK_SECONDS = 5;
 
@@ -41,4 +43,47 @@ export function startLoop(state, onTick, intervalMs = 250) {
     onTick(state);
   }, intervalMs);
   return () => clearInterval(id);
+}
+
+export const currentCity = (state) => state.cities.find((c) => c.id === state.cityId);
+export const buildingAt = (city, x, y) => city.buildings.find((b) => b.x === x && b.y === y);
+export const isUnlocked = (state, type) => state.lifetimeEarned >= BUILDINGS[type].unlockAt;
+export const buildCost = (city, type) =>
+  BUILDINGS[type].cost * 1.15 ** city.buildings.filter((b) => b.type === type).length;
+export const upgradeCost = (b) => BUILDINGS[b.type].cost * 3 ** b.level;
+export const demolishRefund = (b) => BUILDINGS[b.type].cost / 2;
+
+// The actions below act on the current city and return false if not allowed.
+export function build(state, x, y, type) {
+  const city = currentCity(state);
+  const { size } = CITIES[city.id];
+  const inside = x >= 0 && y >= 0 && x < size && y < size;
+  const cost = buildCost(city, type);
+  if (!inside || buildingAt(city, x, y) || !isUnlocked(state, type) || state.money < cost) return false;
+  state.money -= cost;
+  city.buildings.push({ type, x, y, level: 1 });
+  return true;
+}
+
+export function upgrade(state, x, y) {
+  const b = buildingAt(currentCity(state), x, y);
+  if (!b || b.level >= MAX_LEVEL || state.money < upgradeCost(b)) return false;
+  state.money -= upgradeCost(b);
+  b.level += 1;
+  return true;
+}
+
+// Refused for the last building if the player could then never afford a new one.
+export function canDemolish(state, b) {
+  const count = state.cities.reduce((n, c) => n + c.buildings.length, 0);
+  return count > 1 || state.money + demolishRefund(b) >= BUILDINGS.lemonade.cost;
+}
+
+export function demolish(state, x, y) {
+  const city = currentCity(state);
+  const b = buildingAt(city, x, y);
+  if (!b || !canDemolish(state, b)) return false;
+  state.money += demolishRefund(b);
+  city.buildings.splice(city.buildings.indexOf(b), 1);
+  return true;
 }
