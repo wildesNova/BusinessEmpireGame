@@ -61,7 +61,7 @@ Defaults apply unless you change them.
 
 - [x] Install Node LTS from nodejs.org (only for running tests)
 - [x] Create a GitHub account if needed, and a **public** repo for the game
-- [ ] [Sonnet] `git init`, `.gitignore`, first commit, connect the repo, turn on GitHub Pages
+- [x] [Sonnet] `git init`, `.gitignore`, first commit, connect the repo, turn on GitHub Pages
 
 **Done when:** a placeholder page opens on your phone from the GitHub Pages address.
 
