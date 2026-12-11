@@ -1,0 +1,26 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none; /* no pull-to-refresh */
+}
+
+body {
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  touch-action: none; /* no pinch or double-tap zoom; scrollable menus need their own pan-y */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: system-ui, sans-serif;
+  background: #1d2b3a;
+  color: #fff;
+}
+
+main {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}

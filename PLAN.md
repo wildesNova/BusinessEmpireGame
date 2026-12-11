@@ -67,9 +67,9 @@ Defaults apply unless you change them.
 
 ## Phase 1: Installable app shell
 
-- [ ] [Sonnet] Mobile layout: full screen, portrait, safe areas, no accidental zoom
-- [ ] [Sonnet] `manifest.json`, icons, service worker for offline play
-- [ ] [Sonnet] An update path, so a new version replaces the cached one
+- [x] [Sonnet] Mobile layout: full screen, portrait, safe areas, no accidental zoom
+- [x] [Sonnet] `manifest.json`, icons, service worker for offline play
+- [x] [Sonnet] An update path, so a new version replaces the cached one
 
 **Done when:** the app is on your home screen, opens in flight mode, and picks up a new deploy.
 
